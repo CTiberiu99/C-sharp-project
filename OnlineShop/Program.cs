@@ -12,7 +12,7 @@ builder.Services.AddOpenApi();
 
 // Add database context
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite("Data Source=fashion_retailer.db"));
+    options.UseSqlite("Data Source=shop_inventory.db"));
 
 var app = builder.Build();
 

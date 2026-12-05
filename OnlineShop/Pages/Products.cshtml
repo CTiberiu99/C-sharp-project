@@ -1,0 +1,55 @@
+@page
+@using OnlineShop.Pages
+@model ProductsModel
+@{
+    ViewData["Title"] = "Shop";
+}
+
+<div class="container my-5">
+    <h1>Our Collection</h1>
+    
+    <!-- Filter by Category -->
+    <div class="mb-4">
+        <form method="get" class="d-flex gap-2">
+            <select name="category" class="form-select" style="width: auto;" onchange="this.form.submit()">
+                <option value="">All Categories</option>
+                <option value="Shirts" @(Model.SelectedCategory == "Shirts" ? "selected" : "")>Shirts</option>
+                <option value="Pants" @(Model.SelectedCategory == "Pants" ? "selected" : "")>Pants</option>
+                <option value="Shoes" @(Model.SelectedCategory == "Shoes" ? "selected" : "")>Shoes</option>
+            </select>
+        </form>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="row">
+        @foreach (var product in Model.Products)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div style="height: 200px; background: #ddd; display: flex; align-items: center; justify-content: center;">
+                        <img src="@product.ImageUrl" alt="@product.Name" style="max-height: 100%; max-width: 100%; object-fit: cover;">
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">@product.Name</h5>
+                        <p class="card-text text-muted">@product.Description</p>
+                        <p class="card-text"><strong>$@product.Price.ToString("F2")</strong></p>
+                        @if (product.Stock > 0)
+                        {
+                            <form method="post" asp-page-handler="AddToCart">
+                                <input type="hidden" name="productId" value="@product.Id">
+                                <div class="d-flex gap-2">
+                                    <input type="number" name="quantity" value="1" min="1" max="@product.Stock" class="form-control" style="width: 70px;">
+                                    <button type="submit" class="btn btn-primary">Add to Cart</button>
+                                </div>
+                            </form>
+                        }
+                        else
+                        {
+                            <p class="text-danger">Out of Stock</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
