@@ -4,6 +4,9 @@ namespace OnlineShop.Models
 {
     public class CartItem
     {
+        [Key]
+        public int id { get; set; }
+
         [Required]
         public required Product Product { get; set; }
 
